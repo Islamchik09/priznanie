@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#34101f">
+<meta name="format-detection" content="telephone=no,date=no">
+<meta name="robots" content="noindex">
+<title>Это для тебя</title>
+<meta name="claude:search" content="Личная страница-признание с опросником: сначала короткое письмо, затем вопросы по одному. С каждым ответом две фигуры на закатном холме подходят ближе друг к другу. В конце календарь, где можно выбрать день, время и место свидания. Есть настройка вопросов и текстов и архив полученных ответов по пин-коду. Романтическая открытка, викторина, анкета.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Yeseva+One&display=swap">
+<style id="css">
+:root{color-scheme:dark;--bg:#34101f;--up:#4a1a2e;--line:#7d4256;--ink:#fff0e4;--soft:#e9bfb4;--hot:#ffc58f}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+button,a,input,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:active,.btn:active{opacity:.75}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip;color-scheme:dark}
+h1,h2{font:400 clamp(30px,5.6vw,46px)/1.1 "Yeseva One",Georgia,serif;margin:0;text-wrap:balance;overflow-wrap:break-word}
+h1:focus{outline:0}
+button,.btn{font:600 17px/1.2 "Golos Text",system-ui,sans-serif;min-height:48px;padding:12px 26px;border:0;border-radius:14px;background:var(--hot);color:#34101f;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+[hidden]{display:none!important}@media(hover:hover){button:hover,.btn:hover{background:#ffd9b3}.quiet:hover{background:var(--up)}.lock:hover{background:#ffffff40}.opts button:hover{border-color:var(--line)}.q .quiet:hover{background:#61263c}}
+.quiet{background:none;color:var(--soft);padding-inline:12px}
+.nav button:disabled{background:var(--line);color:#e9bfb4;opacity:1;cursor:default}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+input,textarea,select{font:inherit;font-size:17px;width:100%;min-height:48px;padding:11px 14px;color:var(--ink);background:#270a16;border:1px solid var(--line);border-radius:12px;-webkit-appearance:none;appearance:none}
+input[type=checkbox]{-webkit-appearance:auto;appearance:auto}
+select{padding-right:40px;background-image:linear-gradient(45deg,#0000 50%,var(--soft) 50%),linear-gradient(135deg,var(--soft) 50%,#0000 50%);background-size:7px 7px;background-position:calc(100% - 22px) 55%,calc(100% - 15px) 55%;background-repeat:no-repeat}
+textarea{resize:vertical;min-height:112px}
+.scene{display:block;width:100%;height:clamp(210px,44vh,460px);height:clamp(210px,44svh,460px)}
+.who{transition:transform 1.4s cubic-bezier(.4,0,.3,1)}
+.lock{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));width:44px;min-height:44px;padding:0;background:none;color:#6b2036}
+.col{max-width:660px;margin:auto;padding:26px max(20px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
+.col>*+*{margin-top:18px}
+.pre{white-space:pre-line;margin-bottom:0;overflow-wrap:break-word}.soft{color:var(--soft);margin-bottom:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.opts{display:grid;gap:10px}
+.opts button{justify-content:flex-start;text-align:left;font-weight:500;background:var(--up);color:var(--ink);border:2px solid transparent;overflow-wrap:anywhere}
+.opts button[aria-pressed=true]{border-color:var(--hot);background:#61263c}
+.opts button:disabled{cursor:default}
+dl{margin-bottom:0;border-top:1px solid var(--line)}dl div{padding:12px 0;border-bottom:1px solid var(--line)}dt{color:var(--soft);font-size:15px}dd{margin:2px 0 0;font-weight:500;overflow-wrap:anywhere;white-space:pre-line}
+.adm{max-width:820px;margin:auto;padding:calc(22px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(150px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.got{background:var(--up);border-radius:16px;padding:14px 16px;margin-top:12px;overflow-wrap:anywhere}.got summary{cursor:pointer;min-height:44px;font-weight:600}.got summary span{display:block;font-weight:400;font-size:15px;color:var(--soft)}
+.gate{padding-top:calc(48px + env(safe-area-inset-top,0px))}
+.adm h1{font-size:34px}.adm h2{font-size:25px;margin:38px 0 12px}
+label{display:block;font-size:15px;color:var(--soft);margin-top:12px}label>*{margin-top:5px;color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));column-gap:14px}
+.q{background:var(--up);border-radius:16px;padding:14px 16px 18px;margin-top:14px}
+.q header{display:flex;align-items:center;gap:4px}.q header b{flex:1}
+.q .quiet,.opt .quiet{min-height:44px;font-size:15px;padding:8px 10px}
+.opt{display:grid;grid-template-columns:44px 1fr auto;gap:6px;align-items:center;margin-top:8px}
+.opt input[type=checkbox]{width:22px;height:22px;min-height:0;margin:auto;accent-color:var(--hot)}
+.bar{position:fixed;inset:auto 0 0;background:#270a16;border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.bar .row{max-width:788px;margin:auto}.bar p{margin:0;flex:1 1 180px;font-size:15px}
+.nav{position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);z-index:1}
+.cal{background:var(--up);border-radius:18px;padding:10px}
+.cal header{display:flex;align-items:center;justify-content:space-between}.cal header b{font:400 21px/1.2 "Yeseva One",Georgia,serif}
+.cal header button{width:48px;padding:0;font-size:24px;background:none;color:var(--ink)}.cal header button:disabled{opacity:.25}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.days i{font-style:normal;font-size:14px;color:var(--soft);padding:4px 0}
+.days button{padding:0;min-height:46px;border-radius:12px;background:none;color:var(--ink);font-weight:500}
+.days button:disabled{color:#a06a7a;cursor:default}
+.days button[aria-pressed=true],.times button[aria-pressed=true]{background:var(--hot);color:#34101f;font-weight:600}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}.times button{padding:0 6px;background:var(--up);color:var(--ink)}
+.date{background:var(--hot);color:#34101f;border-radius:18px;padding:18px 20px;margin-bottom:0}.date b{display:block;font:400 25px/1.2 "Yeseva One",Georgia,serif;overflow-wrap:anywhere}
+@media(max-width:600px){.quiz .scene{height:190px;height:clamp(150px,27svh,230px)}.quiz .col{padding-top:14px}.nav button:first-child{flex:1}.send>*{width:100%}}
+@media(max-height:480px){.scene,.quiz .scene{height:150px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="root"></div>
+<script src="config.js"></script>
+<script type="application/json" id="data">{"hello":"Привет","title":"Есть человек, рядом с которым мне хочется задержаться","text":"Мы общаемся как друзья, и мне это правда дорого. Но с некоторых пор я жду твоих сообщений чуть сильнее, чем положено другу.\n\nНе тороплю и ничего не требую. Просто хочу, чтобы ты знала: ты у меня в приоритете.\n\nДальше несколько вопросов обо мне. Отвечай честно.","btn":"Дальше","qs":[{"id":"a1","q":"Каким было твоё первое впечатление обо мне?","type":"text","o":[],"right":-1},{"id":"a2","q":"Какой я рядом с тобой?","type":"pick","o":["Смешной","Спокойный","Немного теряюсь","Самый настоящий"],"right":-1},{"id":"a3","q":"Что я, по-твоему, чаще всего откладываю на потом?","type":"pick","o":["Сон","Уборку","Важный разговор","Вообще всё"],"right":-1},{"id":"a4","q":"Куда бы ты позвала меня на целый свободный день?","type":"pick","o":["В горы","В кофейню","Гулять по городу","Смотреть кино"],"right":-1},{"id":"a5","q":"Что во мне ты бы точно не стала менять?","type":"text","o":[],"right":-1},{"id":"a6","q":"Хочешь узнать меня ближе, не только как друга?","type":"pick","o":["Да","Да, но не спеша","Мне нужно подумать","Лучше останемся друзьями"],"right":-1}],"endTitle":"Спасибо, что дошла до конца","endText":"Любой твой ответ для меня нормальный. Главное, что теперь ты знаешь.","tg":"","wa":"","pin":"1d7c17ba7bcd97a5f236b83991962d7f0f75f55955f8c239b51ac925b93f60ea","meet":{"on":true,"title":"Выберем день для свидания?","text":"Отметь, когда тебе удобно. Если пока не знаешь, так и скажи.","times":"12:00, 15:00, 18:00, 20:00","skip":"a6|Лучше останемся друзьями"}}</script>
+<script id="app">{
+const $=i=>document.getElementById(i),root=$('root');
+const css=$('css').textContent,js=$('app').textContent;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const S={get(k){try{return JSON.parse(sessionStorage.getItem(k))}catch{return null}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch{}},del(k){try{sessionStorage.removeItem(k)}catch{}}};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const MEET={on:true,title:'Выберем день для свидания?',text:'Отметь, когда тебе удобно. Если пока не знаешь, так и скажи.',times:'12:00, 15:00, 18:00, 20:00',skip:'a6|Лучше останемся друзьями'};
+const fill=d=>{d.meet={...MEET,...d.meet};return d};
+const day=v=>{const [y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d)};
+let live=fill(JSON.parse($('data').textContent));
+let st=live,step=0,ans={},draft=null,note='',gone=null,api=null,preview=false,cal=0;
+const saved=S.get('go');if(saved){ans=saved.ans||{};step=saved.step|0}
+/* Экран свидания идёт после вопросов; его нет, если он выключен или она выбрала ответ-исключение */
+const meets=()=>st.meet.on&&!st.qs.some(q=>q.type!=='text'&&ans[q.id]&&st.meet.skip===q.id+'|'+ans[q.id]);
+const last=()=>st.qs.length+(meets()?2:1);
+step=Math.min(step,last());
+if(ans._?.d&&day(ans._.d)<new Date(new Date().setHours(0,0,0,0)))ans._.d='';
+const keep=()=>{if(!preview)S.set('go',{step,ans})};
+const hash=async p=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('dlya-tebya:'+p)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+
+/* Страница собирает саму себя заново с новыми настройками */
+const page=d=>`<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#34101f">
+<meta name="format-detection" content="telephone=no,date=no">
+<title>Это для тебя</title>
+<meta name="claude:search" content="Личная страница-признание с опросником: сначала короткое письмо, затем вопросы по одному. С каждым ответом две фигуры на закатном холме подходят ближе друг к другу. В конце календарь, где можно выбрать день, время и место свидания. Есть настройка вопросов и текстов и архив полученных ответов по пин-коду. Романтическая открытка, викторина, анкета.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Yeseva+One&display=swap">
+<style id="css">${css}</style></head><body>
+<div id="root"></div>
+<script type="application/json" id="data">${JSON.stringify(d).replace(/</g,'\\u003c')}<\/script>
+<script id="app">${js}<\/script>
+</body></html>`;
+
+/* Сцена: чем дальше по вопросам, тем ближе фигуры */
+const hill=x=>414-24*Math.exp(-(((x-400)/190)**2));
+let ridge='M-700 520V414';for(let x=-700;x<=1500;x+=20)ridge+=`L${x} ${hill(x).toFixed(1)}`;ridge+='V520Z';
+const spot=()=>{const g=195-177*Math.min(1,step/last());return [400-g,400+g]};
+const tr=x=>`transform:translate(${x.toFixed(1)}px,${hill(x).toFixed(1)}px)`;
+const scene=()=>{const [a,b]=spot();return `<svg class="scene" viewBox="0 0 800 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Закат в горах, на холме две фигуры идут навстречу друг другу">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e0647a"/><stop offset="1" stop-color="#ffc08a"/></linearGradient><linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff6dc"/><stop offset="1" stop-color="#ffdca0"/></linearGradient></defs>
+<path fill="url(#sky)" d="M-700-300H1500V470H-700z"/>
+<circle cx="400" cy="318" r="86" fill="url(#sun)"/>
+<g fill="#ffd3ad" opacity=".75"><path d="M90 196q30-26 62-8 30-22 58 6 30-2 40 16H60q8-14 30-14zM560 158q26-20 52-6 34-18 56 8 24 0 34 14H534q8-16 26-16z"/></g>
+<path fill="#d9667a" d="M-700 400L-520 270-400 330-230 230-90 330 40 262 130 318 210 286 300 372 400 392 500 366 590 280 660 322 760 236 880 330 1010 250 1160 330 1300 260 1500 380V470H-700z"/>
+<path fill="#f3a295" d="M40 262l-34 18 22 4 10 14 14-12 30 4zM760 236l-38 32 26-2 14 16 14-14 26 4zM-230 230l-40 24 28 2 14 16 14-14 32 6zM1010 250l-40 24 28 2 14 16 14-14 32 6z"/>
+<path fill="#96364f" d="M-700 420Q-500 330-300 384T60 352Q180 330 270 388T530 388Q640 326 760 354T1100 380Q1300 330 1500 400V470H-700z"/>
+<path fill="#34101f" d="${ridge}"/>
+<g class="who" id="he" style="${tr(a)}"><g fill="#34101f"><circle cx="0" cy="-58" r="7.5"/><path d="M-8-60q1-9 9-8 8 1 7 7l-6-3z"/><path d="M-9-47Q0-53 9-47L10-20H-10z"/><path d="M-8-22H8L7 2H2L0-14-3 2H-8z"/></g><path fill="#ffc58f" d="M-7-50h14v5H4l1 12H0v-12h-7z"/></g>
+<g class="who" id="she" style="${tr(b)}"><g fill="#34101f"><circle cx="0" cy="-54" r="7"/><path d="M-6-60Q2-66 8-58 13-46 10-34L3-36-1-50z"/><path d="M-7-45Q0-50 7-45L13-14H-13z"/><path d="M-6-15h4L-3 2h-4zM3-15h4L8 2H4z"/></g><path fill="#ff7d6b" d="M-10-26Q0-23 10-26L13-14H-13z"/></g>
+</svg>`};
+const lock=`<button class="lock" data-a="gate" aria-label="Вход для автора"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6a3 3 0 0 1 6 0v3"/></svg></button>`;
+
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const when=()=>{const m=ans._||{};return m.d?day(m.d).toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})+(m.t?', '+m.t:''):''};
+const up1=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const meetBody=()=>{const m=ans._||{},now=new Date(),t0=iso(now),f=new Date(now.getFullYear(),now.getMonth()+cal,1),y=f.getFullYear(),mo=f.getMonth(),n=new Date(y,mo+1,0).getDate(),pad=(f.getDay()+6)%7;
+ let c='';for(let i=1;i<=n;i++){const d=new Date(y,mo,i),v=iso(d);c+=`<button data-a="day" data-v="${v}" ${i===1?`style="grid-column-start:${pad+1}"`:''} aria-label="${d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})}" aria-pressed="${m.d===v}" ${v<t0?'disabled':''}>${i}</button>`}
+ const ts=st.meet.times.split(',').map(t=>t.trim()).filter(Boolean);
+ return `<h1 tabindex="-1">${esc(st.meet.title)}</h1><p class="pre">${esc(st.meet.text)}</p>
+ <div class="cal"><header><button data-a="mon" data-d="-1" aria-label="Предыдущий месяц" ${cal?'':'disabled'}>‹</button><b aria-live="polite">${up1(f.toLocaleDateString('ru-RU',{month:'long'}))} ${y}</b><button data-a="mon" data-d="1" aria-label="Следующий месяц" ${cal<6?'':'disabled'}>›</button></header><div class="days">${['пн','вт','ср','чт','пт','сб','вс'].map(d=>`<i>${d}</i>`).join('')}${c}</div></div>
+ ${ts.length?`<p class="soft">Во сколько?</p><div class="times">${ts.map(t=>`<button data-a="time" data-v="${esc(t)}" aria-pressed="${m.t===t}">${esc(t)}</button>`).join('')}</div>`:''}
+ <div class="opts"><button data-a="dunno" aria-pressed="${!!m.n}">Пока не знаю, когда смогу</button></div>
+ <label for="place">Куда хочется пойти или другое время<input id="place" maxlength="200" autocomplete="off" enterkeyhint="done" value="${esc(m.p)}"></label>
+ <div class="row nav"><button data-a="next" id="nx" ${m.d||m.n?'':'disabled'}>${nextName()}</button><button class="quiet" data-a="back">Назад</button></div>`};
+const FB=window.FB&&window.FB.apiKey?window.FB:null;
+const nextName=()=>FB&&step===last()-1?'Отправить ответы':'Дальше';
+const message=part=>{const m=meets()&&ans._||{},w=m.d?up1(when()):m.n?'пока не знаю, когда смогу':'';return [...(w||m.p?['Свидание: '+[w,m.p].filter(Boolean).join('. ')]:[]),'Мои ответы:',...st.qs.map((q,i)=>part&&!qa(q)?'':`${i+1}. ${q.q}\n— ${qa(q)||'без ответа'}`).filter(Boolean)].join('\n\n')};
+const qa=q=>ans[q.id]||'';
+const body=()=>{
+ const n=st.qs.length;
+ if(!step)return `<p class="soft">${esc(st.hello)}</p><h1 tabindex="-1">${esc(st.title)}</h1><p class="pre">${esc(st.text)}</p>${FB?'<p class="soft">Каждый твой ответ сразу приходит мне.</p>':''}<div class="row nav"><button data-a="next">${esc(st.btn||'Дальше')}</button></div>`;
+ if(step<=n){const q=st.qs[step-1],v=qa(q),t=q.type==='text',r=!t&&q.o[q.right]!==undefined?q.o[q.right]:'';
+  return `<p class="soft">Вопрос ${step} из ${n}${FB?'. Ответ придёт мне, когда нажмёшь «Дальше»':''}</p><h1 tabindex="-1">${esc(q.q)}</h1>${t?`<label for="free">Напиши своими словами<textarea id="free" maxlength="600">${esc(v)}</textarea></label>`:`<div class="opts">${q.o.map((o,i)=>`<button data-a="pick" data-i="${i}" aria-pressed="${v===o}" ${r&&v?'disabled':''}>${esc(o)}</button>`).join('')}</div>`}
+  <p class="soft" role="status">${r&&v?(v===r?'Угадала!':'Почти. Верный ответ: '+esc(r)):''}</p>
+  <div class="row nav"><button data-a="next" id="nx" ${v?'':'disabled'}>${nextName()}</button><button class="quiet" data-a="back">Назад</button></div>`}
+ if(step<last())return meetBody();
+ const m=meets()&&ans._||{},w=m.d?up1(when()):'';
+ const g=st.qs.filter(q=>q.type!=='text'&&q.o[q.right]!==undefined),ok=g.filter(q=>qa(q)===q.o[q.right]).length;
+ const msg=message(),e=encodeURIComponent(msg);
+ const tg=FB?'':st.tg.replace(/^.*t\.me\//,'').replace(/[^\w]/g,''),wa=FB?'':st.wa.replace(/\D/g,'');
+ return `<h1 tabindex="-1">${esc(st.endTitle)}</h1><p class="pre">${esc(st.endText)}</p>${w||m.p?`<p class="date">${w?'Наше свидание':'Пожелание к встрече'}<b>${esc(w||m.p)}</b>${w?esc(m.p):''}</p>`:''}${g.length?`<p class="soft">Угадано ответов: ${ok} из ${g.length}</p>`:''}
+ <dl>${st.qs.map(q=>`<div><dt>${esc(q.q)}</dt><dd>${esc(qa(q)||'Без ответа')}</dd></div>`).join('')}</dl>
+ ${FB?`<p class="date" role="status"><b>${{ok:'Ответы отправлены',err:'Не получилось отправить'}[preview?'ok':sent]||'Отправляю ответы…'}</b>${sent==='slow'?'Связь слабая. Не закрывай страницу, ответы уйдут, как только появится интернет.':sent==='err'&&!preview?'Проверь интернет и нажми «Отправить ещё раз».':''}</p>`:'<p class="soft">Ответы увижу, только если ты сама их отправишь. Потом сохраню их у себя.</p>'}
+ ${FB&&(preview||sent!=='err')?'<button class="quiet" data-a="back">Назад</button>':`<div class="row send">${FB?'<button data-a="resend">Отправить ещё раз</button>':''}${tg?`<a class="btn" target="_blank" rel="noopener" href="https://t.me/${tg}?text=${e}">Отправить в Telegram</a>`:''}${wa?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${e}">Отправить в WhatsApp</a>`:''}<button data-a="copy" class="${tg||wa||FB?'quiet':''}">Скопировать ответы</button><button class="quiet" data-a="back">Назад</button></div><p class="soft" role="status" id="cp"></p><textarea id="raw" hidden readonly aria-label="Текст ответов">${esc(msg)}</textarea>`}`};
+const site=(first)=>{
+ if(first||!$('he'))root.innerHTML=`<main>${preview?'':lock}<div>${scene()}</div><div class="col" id="col"></div></main>${preview?'<div class="bar"><div class="row"><p>Так это увидит она</p><button data-a="unpreview">Вернуться в админку</button></div></div>':''}`;
+ root.firstElementChild.classList.toggle('quiz',step>0);$('col').innerHTML=body();const [a,b]=spot();$('he').style.cssText=tr(a);$('she').style.cssText=tr(b)};
+const go=d=>{step=Math.max(0,Math.min(last(),step+d));keep();site();scrollTo(0,0);root.querySelector('h1').focus({preventScroll:true});if(FB&&!preview){if(step===last())send();else if(d>0&&step>1)push(false).catch(()=>{})}};
+/* Отправка в Firebase: одна запись на прохождение, она дополняется после каждого ответа */
+let sent='',busy='',pend=null,run=null;
+const sid=()=>{let i=S.get('sid')||sid.v;if(!i){i=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');S.set('sid',i)}return sid.v=i};
+const push=done=>{done=done||!!S.get('fin');pend={text:message(!done),at:Date.now(),done,n:st.qs.filter(q=>qa(q)).length,all:st.qs.length};
+ return run||=(async()=>{try{await ready;if(!store)throw 0;while(pend){const p=pend;pend=null;try{await store.setDoc(store.doc(fs,'tebya_answers',sid()),p)}catch(e){if(!pend)throw e}}}finally{run=null}})()};
+const send=async()=>{const text=message();if(S.get('sent')===text){sent='ok';return site()}
+ if(busy===text)return;busy=text;sent='wait';site();
+ const show=x=>{if(busy!==text)return;sent=x;if(!preview&&$('col')&&step===last())site()};
+ const t=setTimeout(()=>show('slow'),12000);
+ try{await push(true);S.set('sent',text);S.set('fin',1);show('ok')}catch{show('err')}
+ clearTimeout(t);if(busy===text)busy=''};
+
+const gate=()=>{root.innerHTML=`<main class="col gate"><h1>Вход в админку</h1><form id="pf"><label for="pin">Пин-код<input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12"></label><p class="soft" role="alert" id="pe"></p><div class="row"><button>Войти</button><button type="button" class="quiet" data-a="site">На главную</button></div></form></main>`;
+ $('pin').focus();$('pf').onsubmit=async e=>{e.preventDefault();let h='';try{h=await hash($('pin').value.trim())}catch{}
+  if(h&&h===live.pin){S.set('adm',1);open()}else{$('pe').textContent=h?'Пин-код не подошёл. Попробуй ещё раз.':'Этот браузер не смог проверить пин-код. Открой страницу в Chrome или Safari.';$('pin').value='';$('pin').focus()}}};
+const open=()=>{draft=fill(S.get('draft')||clone(live));admin()};
+const F=(p,l,v,area,x='')=>`<label for="f-${p}">${l}${area?`<textarea id="f-${p}" data-p="${p}">${esc(v)}</textarea>`:`<input id="f-${p}" data-p="${p}" value="${esc(v)}" ${x}>`}</label>`;
+/* Её ответы: лежат в базе страницы, читать их может только владелец */
+let store=null,fs=null,U=null,au=null,user=null,ready=null;
+const login=async()=>{if(!au)return gsay('Firebase ещё загружается или не настроен. Подожди немного.');
+ try{await U.signInWithPopup(au,new U.GoogleAuthProvider())}catch(e){gsay({'auth/unauthorized-domain':'Добавь адрес сайта в Firebase: Authentication, Settings, Authorized domains.','auth/popup-blocked':'Браузер закрыл окно входа. Разреши всплывающие окна и попробуй ещё раз.','auth/operation-not-allowed':'Включи вход через Google в Firebase Authentication.'}[e.code]||'Войти не получилось. Попробуй ещё раз.')}};
+const inbox=()=>FB?(user?`<p class="soft" style="margin:0">Приходят сами. Ты вошёл как ${esc(user.email)}</p>`:'<p class="soft" style="margin:0 0 12px">Чтобы увидеть ответы и сохранять настройки, войди своим Google-аккаунтом.</p><button data-a="login">Войти через Google</button>')+'<p class="soft" role="status" id="gs" style="margin:10px 0 0"></p>':`<label for="inb">Вставь сюда сообщение, которое она прислала<textarea id="inb" maxlength="20000">${esc(inb)}</textarea></label><div class="row" style="margin-top:10px"><button data-a="gadd">Сохранить ответы</button></div><p class="soft" role="status" id="gs" style="margin:10px 0 0"></p>`;
+let base=null,got=null,gotErr='',inb=S.get('inb')||'',sure='',off=null;
+const gotHtml=()=>FB&&!user?'':gotErr?`<p class="soft">${gotErr}</p>`:!got?'<p class="soft">Загружаю ответы…</p>':!got.length?`<p class="soft">Пока пусто. ${FB?'Ответы появятся здесь сразу после её первого ответа.':'Здесь появятся ответы, которые ты сохранишь.'}</p>`:got.map((g,i)=>{const w=(g.text.match(/^Свидание: (.+)$/m)||[])[1];return `<details class="got" data-id="${esc(g.id)}" ${i?'':'open'}><summary>${esc(g.done===false?`Ещё отвечает: ${g.n} из ${g.all}`:w?'Свидание: '+w:'Без даты свидания')}<span>${FB?'Последний ответ':'Сохранено'} ${esc(new Date(g.at).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}))}</span></summary><p class="pre">${esc(g.text)}</p><button class="quiet" data-a="gdel" data-id="${esc(g.id)}">${sure===g.id?'Точно удалить?':'Удалить'}</button></details>`}).join('');
+const drawGot=()=>{const b=$('got');if(!b)return;const was=new Map([...b.querySelectorAll('details')].map(d=>[d.dataset.id,d.open]));b.innerHTML=gotHtml();b.querySelectorAll('details').forEach(d=>{if(was.has(d.dataset.id))d.open=was.get(d.dataset.id)})};
+const listen=()=>{if(off||!base)return;const t=setTimeout(()=>{if(!got){gotErr='База пока не отвечает. Проверь интернет.';drawGot()}},10000);
+ off=base.collection('tebya_answers').onSnapshot(q=>{if(q.metadata.fromCache&&q.empty)return;clearTimeout(t);gotErr='';got=q.docs.map(d=>({text:'',at:0,...d.data(),id:d.id})).sort((a,b)=>b.at-a.at);drawGot()},e=>{clearTimeout(t);off=null;gotErr=e?.code==='permission-denied'?'Этот Google-аккаунт не указан владельцем в правилах Firebase.':'Не получилось загрузить ответы. Обнови страницу.';drawGot()})};
+const gsay=t=>{if($('gs'))$('gs').textContent=t};
+const admin=()=>{const d=draft;listen();root.innerHTML=`<main class="adm"><h1>Админка</h1>
+<h2>Её ответы</h2>${inbox()}<div id="got">${gotHtml()}</div>
+<h2>Главный экран</h2>${F('hello','Обращение',d.hello)}${F('title','Заголовок признания',d.title)}${F('text','Текст признания',d.text,1)}${F('btn','Надпись на кнопке',d.btn)}
+<h2>Вопросы: ${d.qs.length}</h2><p class="soft" style="margin:0">Галочка у варианта отмечает верный ответ. Без галочки подойдёт любой.</p>
+${d.qs.map((q,i)=>`<section class="q"><header><b>Вопрос ${i+1}</b><button class="quiet" data-a="up" data-i="${i}" ${i?'':'hidden'}>Выше</button><button class="quiet" data-a="down" data-i="${i}" ${i<d.qs.length-1?'':'hidden'}>Ниже</button><button class="quiet" data-a="del" data-i="${i}">Удалить</button></header>
+${F(`qs.${i}.q`,'Текст вопроса',q.q)}<label for="t${i}">Как отвечать<select id="t${i}" data-t="${i}"><option value="pick">Выбрать вариант</option><option value="text" ${q.type==='text'?'selected':''}>Написать самой</option></select></label>
+${q.type==='text'?'':q.o.map((o,j)=>`<div class="opt"><input type="checkbox" id="r${i}-${j}" data-r="${i}.${j}" ${q.right===j?'checked':''} aria-label="Верный ответ"><input id="f-qs.${i}.o.${j}" data-p="qs.${i}.o.${j}" value="${esc(o)}" aria-label="Вариант ${j+1}"><button class="quiet" data-a="odel" data-i="${i}" data-j="${j}">Убрать</button></div>`).join('')+`<button class="quiet" data-a="oadd" data-i="${i}">Добавить вариант</button>`}</section>`).join('')}
+<div style="margin-top:16px"><button data-a="qadd">Добавить вопрос</button></div>
+<h2>Свидание</h2><label for="mon" style="display:flex;gap:12px;align-items:center;min-height:44px;font-size:17px;color:var(--ink)"><input type="checkbox" id="mon" ${d.meet.on?'checked':''} style="width:22px;height:22px;min-height:0;margin:0;flex:none;accent-color:var(--hot)">Предлагать выбрать дату после вопросов</label>
+${d.meet.on?`${F('meet.title','Заголовок',d.meet.title)}${F('meet.text','Текст',d.meet.text,1)}${F('meet.times','Время на выбор, через запятую',d.meet.times)}<label for="ms">Не показывать, если она ответила<select id="ms"><option value="">Показывать всегда</option>${d.qs.map(q=>q.type==='text'?'':q.o.filter(Boolean).map(o=>{const v=q.id+'|'+o;return `<option value="${esc(v)}" ${v===d.meet.skip?'selected':''}>${esc(o)} (${esc(q.q)})</option>`}).join('')).join('')}</select></label>`:''}
+<h2>Последний экран</h2>${F('endTitle','Заголовок',d.endTitle)}${F('endText','Текст',d.endText,1)}
+${FB?'':`<h2>Куда придут ответы</h2><div class="two">${F('tg','Твой ник в Telegram',d.tg,0,'placeholder="@nickname"')}${F('wa','Твой номер WhatsApp с кодом страны',d.wa,0,'inputmode="tel" placeholder="+996 …"')}</div>`}
+<h2>Пин-код</h2><label for="np">Новый пин-код, от 4 цифр. Оставь пустым, чтобы не менять<input id="np" type="password" inputmode="numeric" autocomplete="new-password" maxlength="12"></label>
+</main><div class="bar"><div class="row"><p role="status" id="nt">${esc(note)}</p>${gone?'<button class="quiet" data-a="undo">Вернуть вопрос</button>':''}<button class="quiet" data-a="preview">Посмотреть</button><button class="quiet" data-a="exit">Выйти</button><button data-a="save" id="sv">Сохранить</button></div></div>`};
+const say=t=>{note=t;if($('nt'))$('nt').textContent=t};
+const touch=()=>{S.set('draft',draft);say('Есть несохранённые изменения')};
+const redo=()=>{const np=$('np')?.value;touch();admin();if(np)$('np').value=np};
+const save=async()=>{
+ const d=clone(draft),np=$('np').value.trim();
+ d.qs.forEach(q=>{if(q.type==='text')return;const r=q.o[q.right];q.o=q.o.map(o=>o.trim());const rt=(r||'').trim();q.o=[...new Set(q.o.filter(Boolean))];q.right=rt?q.o.indexOf(rt):-1});
+ const sk=d.meet.skip.split('|');d.meet.skip=sk[0]+'|'+sk.slice(1).join('|').trim();if(!d.qs.some(q=>q.type!=='text'&&q.o.some(o=>q.id+'|'+o===d.meet.skip)))d.meet.skip='';
+ if(!d.title.trim())return say('Заполни заголовок признания');
+ const bad=d.qs.findIndex(q=>!q.q.trim()||(q.type!=='text'&&q.o.length<2));
+ if(bad>=0)return say(`Вопрос ${bad+1}: нужен текст и хотя бы два разных варианта`);
+ if(np&&!/^\d{4,12}$/.test(np))return say('Пин-код: от 4 до 12 цифр');
+ if(FB){if(!user)return say('Сначала войди через Google, кнопка вверху');$('sv').disabled=true;say('Сохраняю…');
+  try{if(np)d.pin=await hash(np);await store.setDoc(store.doc(fs,'tebya_site','main'),d);live=d;draft=clone(d);S.del('draft');gone=null;note='Сохранено';admin()}catch(e){$('sv')&&($('sv').disabled=false);say(e?.code==='permission-denied'?'Этот Google-аккаунт не указан владельцем в правилах Firebase.':'Не получилось сохранить. Попробуй ещё раз.')}return}
+ if(!api)return say('Сохранить можно только со своего аккаунта Claude. Если страница только открылась, подожди несколько секунд.');
+ $('sv').disabled=true;say('Сохраняю…');
+ try{if(np)d.pin=await hash(np);S.set('note','Сохранено');S.del('go');await api.publish(page(d));S.del('draft')}
+ catch(e){S.del('note');$('sv')&&($('sv').disabled=false);const c=e&&e.code;
+  say(c==='conflict'?'Страницу изменили в другом окне. Обнови её и сохрани ещё раз.':['not_writer','not_granted','not_declared','capability_disabled'].includes(c)?'Сохранить может только владелец страницы, со своего аккаунта Claude.':'Не получилось сохранить. Правки остались здесь, попробуй ещё раз.')}};
+
+const act={resend:()=>send(),login,
+ gadd:async b=>{const text=inb.trim();if(!text)return gsay('Сначала вставь её сообщение');
+  if(got?.some(g=>g.text===text))return gsay('Эти ответы уже сохранены');
+  if(!base)return gsay('Сохранять ответы можно только со своего аккаунта Claude. Если страница только открылась, подожди несколько секунд.');
+  b.disabled=true;gsay('Сохраняю…');
+  try{await base.collection('tebya_answers').add({text,at:Date.now()});inb='';S.del('inb');if($('inb'))$('inb').value='';gsay('Ответы сохранены')}catch{gsay('Не получилось сохранить. Текст остался в поле, попробуй ещё раз.')}
+  b.disabled=false},
+ gdel:async b=>{const id=b.dataset.id;if(sure!==id){sure=id;b.textContent='Точно удалить?';return}
+  sure='';b.disabled=true;try{await base.doc('tebya_answers/'+id).delete()}catch{b.disabled=false;b.textContent='Удалить';gsay('Не получилось удалить. Попробуй ещё раз.')}},next:()=>go(1),back:()=>go(-1),gate,site:()=>site(1),
+ pick:b=>{const q=st.qs[step-1];ans[q.id]=q.o[b.dataset.i];keep();site();root.querySelector('[aria-pressed=true]:not(:disabled),#nx').focus({preventScroll:true})},
+ day:b=>{const v=b.dataset.v;ans._={...ans._,n:0,d:ans._?.d===v?'':v};keep();site();root.querySelector(`[data-v='${v}']`).focus({preventScroll:true})},
+ dunno:()=>{const n=!ans._?.n;ans._={...ans._,n,...(n?{d:'',t:''}:{})};keep();site();root.querySelector('[data-a=dunno]').focus({preventScroll:true})},
+ time:b=>{const v=b.dataset.v;ans._={...ans._,n:0,t:ans._?.t===v?'':v};keep();site();[...root.querySelectorAll('.times button')].find(x=>x.dataset.v===v)?.focus({preventScroll:true})},
+ mon:b=>{const d=b.dataset.d;cal=Math.max(0,Math.min(6,cal+ +d));site();root.querySelector(`[data-a=mon][data-d='${d}']`).focus({preventScroll:true})},
+ copy:async()=>{const r=$('raw');try{await navigator.clipboard.writeText(r.value);$('cp').textContent='Скопировано. Вставь в любой чат.'}catch{r.hidden=false;r.select();$('cp').textContent='Скопируй текст ниже вручную.'}},
+ save,exit:()=>{S.del('adm');note='';gone=null;st=live;step=0;site(1)},
+ preview:()=>{preview=true;st=clone(draft);st.qs.forEach(q=>q.o=q.o||[]);step=0;ans={};site(1);scrollTo(0,0)},
+ unpreview:()=>{preview=false;st=live;step=0;ans={};admin()},
+ up:b=>{const i=+b.dataset.i;draft.qs.splice(i-1,0,draft.qs.splice(i,1)[0]);redo()},
+ down:b=>{const i=+b.dataset.i;draft.qs.splice(i+1,0,draft.qs.splice(i,1)[0]);redo()},
+ del:b=>{const i=+b.dataset.i;gone=[i,draft.qs.splice(i,1)[0]];redo()},
+ undo:()=>{draft.qs.splice(gone[0],0,gone[1]);gone=null;redo()},
+ qadd:()=>{draft.qs.push({id:'q'+Date.now(),q:'',type:'pick',o:['',''],right:-1});redo();$(`f-qs.${draft.qs.length-1}.q`).focus()},
+ oadd:b=>{const q=draft.qs[b.dataset.i];q.o.push('');redo();$(`f-qs.${b.dataset.i}.o.${q.o.length-1}`).focus()},
+ odel:b=>{const q=draft.qs[b.dataset.i],j=+b.dataset.j;q.o.splice(j,1);q.right=q.right===j?-1:q.right>j?q.right-1:q.right;redo()}};
+root.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act[b.dataset.a](b)});
+root.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='inb'){inb=t.value;S.set('inb',inb);gsay('')}
+ else if(t.id==='free'){ans[st.qs[step-1].id]=t.value.trim();keep();$('nx').disabled=!t.value.trim()}
+ else if(t.dataset.p){const k=t.dataset.p.split('.'),l=k.pop(),o=k.reduce((o,x)=>o[x],draft);if(k[2]==='o'){const id=draft.qs[k[1]].id+'|';if(o[l]&&draft.meet.skip===id+o[l])draft.meet.skip=id+t.value}o[l]=t.value;touch()}
+ else if(t.id==='place'){ans._={...ans._,p:t.value.trim()};keep()}});
+root.addEventListener('change',e=>{const t=e.target;
+ if(t.id==='mon'){draft.meet.on=t.checked;redo()}
+ else if(t.id==='ms'){draft.meet.skip=t.value;touch()}
+ else if(t.dataset.t){const q=draft.qs[t.dataset.t];q.type=t.value;if(!q.o||!q.o.length)q.o=['',''];redo()}
+ else if(t.dataset.r){const [i,j]=t.dataset.r.split('.').map(Number);draft.qs[i].right=t.checked?j:-1;redo()}});
+
+const start=()=>{st=live;step=Math.min(step,last());if(S.get('sent')===message())sent='ok';if(S.get('adm')){note=S.get('note')||'';S.del('note');if(note)S.del('draft');open()}else{site(1);if(FB&&step===last())send()}};
+if(FB){
+ root.innerHTML='<main class="col gate"><p class="soft">Открываю…</p></main>';
+ ready=(async()=>{const v='https://www.gstatic.com/firebasejs/10.14.1/firebase-';const [A,u,f]=await Promise.all(['app','auth','firestore'].map(n=>import(v+n+'.js')));
+  const app=A.initializeApp(FB);fs=f.getFirestore(app);store=f;U=u;au=u.getAuth(app);
+  u.onAuthStateChanged(au,x=>{user=x;off?.();off=null;got=null;gotErr='';
+   base=x?{collection:n=>({onSnapshot:(a,b)=>f.onSnapshot(f.collection(fs,n),a,b)}),doc:p=>({delete:()=>f.deleteDoc(f.doc(fs,p))})}:null;
+   if($('got')){const np=$('np').value;admin();$('np').value=np}})})();
+ ready.catch(()=>{});
+ const wait=new Promise(r=>setTimeout(r,6000));
+ Promise.race([ready.then(()=>store.getDoc(store.doc(fs,'tebya_site','main'))).then(x=>x.exists()?x.data():null).catch(()=>null),wait]).then(x=>{if(x)live=fill(x);start()});
+}else{start();
+if(window.claude?.use){claude.use('artifact').then(a=>{api=a}).catch(()=>{});
+ claude.use('db').then(d=>{base=d;if(!d)gotErr='Ответы видны только владельцу, со своего аккаунта Claude.';if($('got')){listen();drawGot()}}).catch(()=>{gotErr='Не получилось загрузить ответы. Обнови страницу.';drawGot()})}
+else gotErr='Заполни config.js, чтобы ответы приходили сюда.'}
+}</script>
+</body></html>
