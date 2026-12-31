@@ -152,16 +152,24 @@ const body=()=>{
  return `<h1 tabindex="-1">${esc(st.endTitle)}</h1><p class="pre">${esc(st.endText)}</p>${w||m.p?`<p class="date">${w?'Наше свидание':'Пожелание к встрече'}<b>${esc(w||m.p)}</b>${w?esc(m.p):''}</p>`:''}${g.length?`<p class="soft">Угадано ответов: ${ok} из ${g.length}</p>`:''}
  <dl>${st.qs.map(q=>`<div><dt>${esc(q.q)}</dt><dd>${esc(qa(q)||'Без ответа')}</dd></div>`).join('')}</dl>
  ${FB?`<p class="date" role="status"><b>${{ok:'Ответы отправлены',err:'Не получилось отправить'}[preview?'ok':sent]||'Отправляю ответы…'}</b>${sent==='slow'?'Связь слабая. Не закрывай страницу, ответы уйдут, как только появится интернет.':sent==='err'&&!preview?'Проверь интернет и нажми «Отправить ещё раз».':''}</p>`:'<p class="soft">Ответы увижу, только если ты сама их отправишь. Потом сохраню их у себя.</p>'}
- ${FB&&(preview||sent!=='err')?'<button class="quiet" data-a="back">Назад</button>':`<div class="row send">${FB?'<button data-a="resend">Отправить ещё раз</button>':''}${tg?`<a class="btn" target="_blank" rel="noopener" href="https://t.me/${tg}?text=${e}">Отправить в Telegram</a>`:''}${wa?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${e}">Отправить в WhatsApp</a>`:''}<button data-a="copy" class="${tg||wa||FB?'quiet':''}">Скопировать ответы</button><button class="quiet" data-a="back">Назад</button></div><p class="soft" role="status" id="cp"></p><textarea id="raw" hidden readonly aria-label="Текст ответов">${esc(msg)}</textarea>`}`};
+ ${FB&&(preview||sent!=='err')?'<p class="soft">Если вернёшься и изменишь ответ, мне придёт новый, а прежний тоже сохранится.</p><button class="quiet" data-a="back">Назад</button>':`<div class="row send">${FB?'<button data-a="resend">Отправить ещё раз</button>':''}${tg?`<a class="btn" target="_blank" rel="noopener" href="https://t.me/${tg}?text=${e}">Отправить в Telegram</a>`:''}${wa?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${e}">Отправить в WhatsApp</a>`:''}<button data-a="copy" class="${tg||wa||FB?'quiet':''}">Скопировать ответы</button><button class="quiet" data-a="back">Назад</button></div><p class="soft" role="status" id="cp"></p><textarea id="raw" hidden readonly aria-label="Текст ответов">${esc(msg)}</textarea>`}`};
 const site=(first)=>{
  if(first||!$('he'))root.innerHTML=`<main>${preview?'':lock}<div>${scene()}</div><div class="col" id="col"></div></main>${preview?'<div class="bar"><div class="row"><p>Так это увидит она</p><button data-a="unpreview">Вернуться в админку</button></div></div>':''}`;
  root.firstElementChild.classList.toggle('quiz',step>0);$('col').innerHTML=body();const [a,b]=spot();$('he').style.cssText=tr(a);$('she').style.cssText=tr(b)};
 const go=d=>{step=Math.max(0,Math.min(last(),step+d));keep();site();scrollTo(0,0);root.querySelector('h1').focus({preventScroll:true});if(FB&&!preview){if(step===last())send();else if(d>0&&step>1)push(false).catch(()=>{})}};
-/* Отправка в Firebase: одна запись на прохождение, она дополняется после каждого ответа */
-let sent='',busy='',pend=null,run=null;
-const sid=()=>{let i=S.get('sid')||sid.v;if(!i){i=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');S.set('sid',i)}return sid.v=i};
-const push=done=>{done=done||!!S.get('fin');pend={text:message(!done),at:Date.now(),done,n:st.qs.filter(q=>qa(q)).length,all:st.qs.length};
- return run||=(async()=>{try{await ready;if(!store)throw 0;while(pend){const p=pend;pend=null;try{await store.setDoc(store.doc(fs,'tebya_answers',sid()),p)}catch(e){if(!pend)throw e}}}finally{run=null}})()};
+/* Отправка в Firebase: запись дополняется после каждого ответа. Если она меняет уже отправленный ответ, прежняя запись остаётся, а новая создаётся рядом */
+let sent='',busy='',run=null,rec=S.get('rec')||{id:'',v:{},old:{}};
+const wait=new Map(),newId=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const vals=()=>{const v={};st.qs.forEach(q=>v[q.id]=qa(q));const m=meets()&&ans._||{};v._=[m.d?up1(when()):m.n?'пока не знаю, когда смогу':'',m.p].filter(Boolean).join('. ');return v};
+const diff=()=>{const d=[...st.qs.map(q=>[q.id,q.q]),['_','Свидание']].filter(([k])=>rec.old[k]&&rec.old[k]!==rec.v[k]).map(([k,q])=>`${q}\nбыло: ${rec.old[k]}\nстало: ${rec.v[k]||'без ответа'}`);return d.length?['Изменила ответы:',...d,''].join('\n\n'):''};
+const push=done=>{const v=vals();
+ const lost=Object.keys(rec.v).some(k=>rec.v[k]&&rec.v[k]!==v[k]&&rec.old[k]!==rec.v[k]&&(k!=='_'||done||!meets()));
+ if(!done&&meets()&&!lost)v._=rec.v._||v._;
+ if(!rec.id||lost)rec={id:newId(),v,old:lost?rec.v:{}};else rec.v=v;
+ S.set('rec',rec);done=done||!!S.get('fin');
+ wait.set(rec.id,{text:diff()+message(!done),at:Date.now(),done,n:st.qs.filter(q=>qa(q)).length,all:st.qs.length});
+ return run||=(async()=>{let bad=0;try{await ready;if(!store)throw 0;while(wait.size){const [id,p]=wait.entries().next().value;wait.delete(id);
+  try{await store.setDoc(store.doc(fs,'tebya_answers',id),p)}catch(e){if(!wait.has(id))wait.set(id,p);if(++bad>1)throw e}}}finally{run=null}})()};
 const send=async()=>{const text=message();if(S.get('sent')===text){sent='ok';return site()}
  if(busy===text)return;busy=text;sent='wait';site();
  const show=x=>{if(busy!==text)return;sent=x;if(!preview&&$('col')&&step===last())site()};
@@ -180,7 +188,7 @@ const login=async()=>{if(!au)return gsay('Firebase ещё загружается
  try{await U.signInWithPopup(au,new U.GoogleAuthProvider())}catch(e){gsay({'auth/unauthorized-domain':'Добавь адрес сайта в Firebase: Authentication, Settings, Authorized domains.','auth/popup-blocked':'Браузер закрыл окно входа. Разреши всплывающие окна и попробуй ещё раз.','auth/operation-not-allowed':'Включи вход через Google в Firebase Authentication.'}[e.code]||'Войти не получилось. Попробуй ещё раз.')}};
 const inbox=()=>FB?(user?`<p class="soft" style="margin:0">Приходят сами. Ты вошёл как ${esc(user.email)}</p>`:'<p class="soft" style="margin:0 0 12px">Чтобы увидеть ответы и сохранять настройки, войди своим Google-аккаунтом.</p><button data-a="login">Войти через Google</button>')+'<p class="soft" role="status" id="gs" style="margin:10px 0 0"></p>':`<label for="inb">Вставь сюда сообщение, которое она прислала<textarea id="inb" maxlength="20000">${esc(inb)}</textarea></label><div class="row" style="margin-top:10px"><button data-a="gadd">Сохранить ответы</button></div><p class="soft" role="status" id="gs" style="margin:10px 0 0"></p>`;
 let base=null,got=null,gotErr='',inb=S.get('inb')||'',sure='',off=null;
-const gotHtml=()=>FB&&!user?'':gotErr?`<p class="soft">${gotErr}</p>`:!got?'<p class="soft">Загружаю ответы…</p>':!got.length?`<p class="soft">Пока пусто. ${FB?'Ответы появятся здесь сразу после её первого ответа.':'Здесь появятся ответы, которые ты сохранишь.'}</p>`:got.map((g,i)=>{const w=(g.text.match(/^Свидание: (.+)$/m)||[])[1];return `<details class="got" data-id="${esc(g.id)}" ${i?'':'open'}><summary>${esc(g.done===false?`Ещё отвечает: ${g.n} из ${g.all}`:w?'Свидание: '+w:'Без даты свидания')}<span>${FB?'Последний ответ':'Сохранено'} ${esc(new Date(g.at).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}))}</span></summary><p class="pre">${esc(g.text)}</p><button class="quiet" data-a="gdel" data-id="${esc(g.id)}">${sure===g.id?'Точно удалить?':'Удалить'}</button></details>`}).join('');
+const gotHtml=()=>FB&&!user?'':gotErr?`<p class="soft">${gotErr}</p>`:!got?'<p class="soft">Загружаю ответы…</p>':!got.length?`<p class="soft">Пока пусто. ${FB?'Ответы появятся здесь сразу после её первого ответа.':'Здесь появятся ответы, которые ты сохранишь.'}</p>`:got.map((g,i)=>{const w=(g.text.match(/^Свидание: (.+)$/m)||[])[1];return `<details class="got" data-id="${esc(g.id)}" ${i?'':'open'}><summary>${esc((g.text.startsWith('Изменила ответы')?'Изменила ответы. ':'')+(g.done===false?`Ответила на ${g.n} из ${g.all}`:w?'Свидание: '+w:'Без даты свидания'))}<span>${FB?'Последний ответ':'Сохранено'} ${esc(new Date(g.at).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}))}</span></summary><p class="pre">${esc(g.text)}</p><button class="quiet" data-a="gdel" data-id="${esc(g.id)}">${sure===g.id?'Точно удалить?':'Удалить'}</button></details>`}).join('');
 const drawGot=()=>{const b=$('got');if(!b)return;const was=new Map([...b.querySelectorAll('details')].map(d=>[d.dataset.id,d.open]));b.innerHTML=gotHtml();b.querySelectorAll('details').forEach(d=>{if(was.has(d.dataset.id))d.open=was.get(d.dataset.id)})};
 const listen=()=>{if(off||!base)return;const t=setTimeout(()=>{if(!got){gotErr='База пока не отвечает. Проверь интернет.';drawGot()}},10000);
  off=base.collection('tebya_answers').onSnapshot(q=>{if(q.metadata.fromCache&&q.empty)return;clearTimeout(t);gotErr='';got=q.docs.map(d=>({text:'',at:0,...d.data(),id:d.id})).sort((a,b)=>b.at-a.at);drawGot()},e=>{clearTimeout(t);off=null;gotErr=e?.code==='permission-denied'?'Этот Google-аккаунт не указан владельцем в правилах Firebase.':'Не получилось загрузить ответы. Обнови страницу.';drawGot()})};
@@ -264,8 +272,8 @@ if(FB){
    base=x?{collection:n=>({onSnapshot:(a,b)=>f.onSnapshot(f.collection(fs,n),a,b)}),doc:p=>({delete:()=>f.deleteDoc(f.doc(fs,p))})}:null;
    if($('got')){const np=$('np').value;admin();$('np').value=np}})})();
  ready.catch(()=>{});
- const wait=new Promise(r=>setTimeout(r,6000));
- Promise.race([ready.then(()=>store.getDoc(store.doc(fs,'tebya_site','main'))).then(x=>x.exists()?x.data():null).catch(()=>null),wait]).then(x=>{if(x)live=fill(x);start()});
+ const limit=new Promise(r=>setTimeout(r,6000));
+ Promise.race([ready.then(()=>store.getDoc(store.doc(fs,'tebya_site','main'))).then(x=>x.exists()?x.data():null).catch(()=>null),limit]).then(x=>{if(x)live=fill(x);start()});
 }else{start();
 if(window.claude?.use){claude.use('artifact').then(a=>{api=a}).catch(()=>{});
  claude.use('db').then(d=>{base=d;if(!d)gotErr='Ответы видны только владельцу, со своего аккаунта Claude.';if($('got')){listen();drawGot()}}).catch(()=>{gotErr='Не получилось загрузить ответы. Обнови страницу.';drawGot()})}
